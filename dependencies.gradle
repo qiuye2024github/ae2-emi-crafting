@@ -1,0 +1,54 @@
+dependencies {
+    compileOnly(libs.jetbrains.annotations)
+
+    modClientLocalRuntime(forge.jecharacters.get())
+
+    // Mixin (& Extras)
+    annotationProcessor(variantOf(libs.mixin) { classifier("processor") })
+    api(annotationProcessor(forge.mixinExtras.common.get()))
+
+    // Configuration
+    modCompileOnly(forge.configuration)
+
+    // Recipe Viewers
+    modCompileOnly(forge.bundles.jei)
+    modCompileOnly(forge.emi)
+
+    // AE2
+    modCompileOnly(forge.ae2)
+    modCompileOnly(forge.ae2wtlib)
+
+    modCompileOnly(forge.extendedae)
+
+    // Standard runtime mods //
+    modLocalRuntime(forge.jade)
+    modLocalRuntime(forge.curios)
+    modLocalRuntime(forge.modernfix)
+    modLocalRuntime(forge.modernui)
+    modLocalRuntime(forge.ferritecore)
+
+    // AE2 //
+    modLocalRuntime(forge.ae2)
+    modLocalRuntime(forge.ae2wtlib)
+    modLocalRuntime(forge.extendedae)
+
+    modLocalRuntime(forge.glodium)
+    modLocalRuntime(forge.guideme)
+    modLocalRuntime(forge.clothconfig)
+
+    // Configuration //
+    modLocalRuntime(forge.configuration)
+
+    // Runtime Recipe Viewers - uncomment whichever one you want to use //
+    modLocalRuntime(forge.emi)
+    modLocalRuntime(forge.jei.forge.impl)
+
+    // Client-only runtime mods //
+    modClientLocalRuntime(forge.embeddium)
+    modClientLocalRuntime(forge.oculus)
+    renderNurseCfg(libs.renderNurse)
+
+    //////////////////////////////////////////////////////
+    // Runtime mods for dev testing with unclean client //
+    //////////////////////////////////////////////////////
+}
